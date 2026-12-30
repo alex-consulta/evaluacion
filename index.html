@@ -50,6 +50,7 @@ legend span{color:var(--soft);font-weight:400;margin-right:6px}
 @media(min-width:700px){.fila{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
 .fila label{flex-direction:column;text-align:center;justify-content:flex-start;padding:14px 8px;font-size:15px}}
 .sig{padding:8px 0 56px;display:grid;gap:12px;justify-items:start}
+.secc{font-size:clamp(18px,4vw,20px);line-height:1.4;font-weight:600;padding:32px 0 8px;border-top:2px solid var(--deep);margin-top:8px}.secc+fieldset{border-top:0}
 .cred{color:var(--soft);font-size:13px;margin-top:12px;overflow-wrap:anywhere}
 .msg{color:var(--warn);font-weight:550;font-size:16px}
 .fin{padding-top:clamp(48px,12vh,120px);padding-bottom:48px;display:grid;gap:18px}
@@ -148,7 +149,7 @@ function cuestionario() {
   pinta(`<div class="bar"><div class="w"><b>Cuestionario ${i + 1} de ${total}</b><span id="cu"></span></div><div class="fill"><i id="fi"></i></div></div>
 <div class="w"><h1 id="ins" tabindex="-1">${esc(x.instrucciones)}</h1><form id="f" novalidate>
 <div>${x.items.map(([t, k], q) => { const o = x.opciones[k], fila = o.length <= 5 && o.every(l => l.length < 52);
-    return `<fieldset id="q${q}"><legend><span>${q + 1}.</span>${esc(t)}</legend><div class="ops${fila ? ' fila' : ''}" style="--n:${o.length}">${o.map((l, v) =>
+    return `${x.secciones && x.secciones[q + 1] ? `<p class="secc">${esc(x.secciones[q + 1])}</p>` : ''}<fieldset id="q${q}"><legend><span>${q + 1}.</span>${esc(t)}</legend><div class="ops${fila ? ' fila' : ''}" style="--n:${o.length}">${o.map((l, v) =>
       `<label><input type="radio" name="q${q}" value="${v}"${r[q] === v ? ' checked' : ''}><span>${esc(l)}</span></label>`).join('')}</div></fieldset>`; }).join('')}</div>
 <div class="sig"><p class="msg" id="m" role="alert" hidden></p><button class="go">${i === total - 1 ? 'Finalizar' : 'Siguiente cuestionario'}</button>${x.credito ? `<p class="cred">${esc(x.credito)}</p>` : ''}</div></form></div>`);
   const f = document.getElementById('f'), m = document.getElementById('m');
@@ -202,8 +203,8 @@ async function cierre() {
 function gracias(ya) {
   pinta(`<div class="w fin"><h1 id="g" tabindex="-1">${ya ? 'Esta evaluación ya está completa' : 'Listo, muchas gracias'}</h1>
 <p>${ya ? 'Sus respuestas quedaron guardadas. No necesita hacer nada más.' : 'Sus respuestas quedaron guardadas. Las conversaremos en nuestra próxima sesión. Ya puede cerrar esta página.'}</p>
-${apoyo ? `<section class="apoyo"><h2>Algunas de sus respuestas indican que puede estar pasando por un momento muy difícil. No tiene que enfrentarlo a solas.</h2>
-<p>No espere a nuestra próxima sesión. Si tiene pensamientos de hacerse daño o de hacer daño a alguien, pida ayuda ahora:</p>
+${apoyo ? `<section class="apoyo"><h2>Algunas de sus respuestas indican que puede estar pasando por un momento muy difícil.</h2>
+<p>Si tiene pensamientos de hacerse daño o de hacer daño a alguien, no espere hasta la próxima sesión, pida ayuda ahora:</p>
 <ul><li><a href="tel:*4141">*4141</a>, prevención del suicidio. Gratis desde celulares, 24 horas.</li><li><a href="tel:131">131</a>, SAMU, si hay peligro inmediato, o la urgencia más cercana.</li><li><a href="tel:6003607777">600 360 7777</a>, Salud Responde.</li></ul>
 <p>Si puede, avise también a alguien de confianza y quédese acompañado/a.</p></section>` : ''}</div>`);
   document.getElementById('g').focus({ preventScroll: true });
