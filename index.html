@@ -50,6 +50,7 @@ legend span{color:var(--soft);font-weight:400;margin-right:6px}
 @media(min-width:700px){.fila{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
 .fila label{flex-direction:column;text-align:center;justify-content:flex-start;padding:14px 8px;font-size:15px}}
 .sig{padding:8px 0 56px;display:grid;gap:12px;justify-items:start}
+.cred{color:var(--soft);font-size:13px;margin-top:12px;overflow-wrap:anywhere}
 .msg{color:var(--warn);font-weight:550;font-size:16px}
 .fin{padding-top:clamp(48px,12vh,120px);padding-bottom:48px;display:grid;gap:18px}
 .fin h1{font-size:clamp(30px,7vw,44px);line-height:1.1;letter-spacing:-.02em;outline:0}
@@ -149,7 +150,7 @@ function cuestionario() {
 <div>${x.items.map(([t, k], q) => { const o = x.opciones[k], fila = o.length <= 5 && o.every(l => l.length < 52);
     return `<fieldset id="q${q}"><legend><span>${q + 1}.</span>${esc(t)}</legend><div class="ops${fila ? ' fila' : ''}" style="--n:${o.length}">${o.map((l, v) =>
       `<label><input type="radio" name="q${q}" value="${v}"${r[q] === v ? ' checked' : ''}><span>${esc(l)}</span></label>`).join('')}</div></fieldset>`; }).join('')}</div>
-<div class="sig"><p class="msg" id="m" role="alert" hidden></p><button class="go">${i === total - 1 ? 'Finalizar' : 'Siguiente cuestionario'}</button></div></form></div>`);
+<div class="sig"><p class="msg" id="m" role="alert" hidden></p><button class="go">${i === total - 1 ? 'Finalizar' : 'Siguiente cuestionario'}</button>${x.credito ? `<p class="cred">${esc(x.credito)}</p>` : ''}</div></form></div>`);
   const f = document.getElementById('f'), m = document.getElementById('m');
   const avance = () => {
     const n = x.items.filter((_, q) => r[q] != null).length;
