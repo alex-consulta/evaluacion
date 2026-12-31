@@ -67,7 +67,7 @@ footer a{color:var(--deep);font-weight:650;white-space:nowrap}
 </head>
 <body>
 <main id="app" aria-live="off"></main>
-<footer><div class="w">Estas respuestas no se revisan de inmediato. Si está en crisis o en peligro, llame ahora al <a href="tel:*4141">*4141</a> (prevención del suicidio, gratis desde celulares, 24 horas) o al <a href="tel:131">131</a> (SAMU).</div></footer>
+<footer><div class="w">Estas respuestas no se revisan de inmediato. Si estás en crisis o en peligro, llama ahora al <a href="tel:*4141">*4141</a> (prevención del suicidio, gratis desde celulares, 24 horas) o al <a href="tel:131">131</a> (SAMU).</div></footer>
 
 <script>
 {
@@ -107,9 +107,9 @@ const pinta = html => { app.innerHTML = html; scrollTo({ top: 0, behavior: 'inst
 const portada = cuerpo => pinta(`<header class="port"><div class="w"><h1>Evaluación Psicológica</h1><p>Consulta Dr. Alex Behn, PhD.</p></div></header><div class="w intro">${cuerpo}</div>`);
 
 const AVISOS = {
-  enlace: 'Este enlace no es válido. Revise que lo haya copiado completo o pida uno nuevo a su terapeuta.',
-  vencido: 'Este enlace ya venció. Pida uno nuevo a su terapeuta.',
-  red: 'No pudimos conectar. Revise su conexión a internet y vuelva a intentarlo.'
+  enlace: 'Este enlace no es válido. Revisa que lo hayas copiado completo o pide uno nuevo a tu terapeuta.',
+  vencido: 'Este enlace ya venció. Pide uno nuevo a tu terapeuta.',
+  red: 'No pudimos conectar. Revisa tu conexión a internet y vuelve a intentarlo.'
 };
 const aviso = tipo => {
   portada(`<p>${AVISOS[tipo] || AVISOS.red}</p>${AVISOS[tipo] && tipo !== 'red' ? '' : '<div><button class="go" id="re">Reintentar</button></div>'}`);
@@ -124,16 +124,16 @@ async function inicio() {
   if (datos.completo) return gracias(true);
   const faltan = datos.instrumentos.filter(x => !x.hecho), n = faltan.length;
   const min = Math.max(1, Math.round(faltan.reduce((a, x) => a + x.items.length, 0) * 7 / 60));
-  portada(`<p>Gracias por darse este tiempo. Sus respuestas me ayudan a entender cómo está y a ajustar nuestro trabajo a lo que usted necesita.</p>
-<p>No hay respuestas correctas ni incorrectas. Responda con honestidad, según lo que mejor refleje su experiencia, sin pensarlo demasiado.</p>
+  portada(`<p>Gracias por darte este tiempo. Tus respuestas me ayudan a entender cómo estás y a ajustar nuestro trabajo a lo que necesitas.</p>
+<p>No hay respuestas correctas ni incorrectas. Responde con honestidad, según lo que mejor refleje tu experiencia, sin pensarlo demasiado.</p>
 <p class="meta">${n === 1 ? 'Es 1 cuestionario' : 'Son ' + n + ' cuestionarios'}. Toma cerca de ${min} ${min === 1 ? 'minuto' : 'minutos'}.</p>
 ${datos.consentido ? '' : `<div class="cons"><label><input type="checkbox" id="ok"><span>Autorizo que mis respuestas se guarden y se usen en mi atención psicológica con el Dr. Behn.</span></label>
-<details><summary>Cómo se cuidan mis respuestas</summary><p>Se guardan con un código, sin su nombre, en una cuenta de Google de acceso restringido al Dr. Behn. Se usan solo para su atención. Puede pedirle en cualquier momento ver, corregir o eliminar sus respuestas, o dejar de responder, sin que eso afecte su atención.</p></details></div>`}
+<details><summary>Cómo se cuidan mis respuestas</summary><p>Se guardan con un código, sin tu nombre, en una cuenta de Google de acceso restringido al Dr. Behn. Se usan solo para tu atención. Puedes pedirle en cualquier momento ver, corregir o eliminar tus respuestas, o dejar de responder, sin que eso afecte tu atención.</p></details></div>`}
 <div><button class="go" id="ini">Comenzar</button></div><p class="msg" id="m" role="alert" hidden></p>`);
   const b = document.getElementById('ini'), ok = document.getElementById('ok'), m = document.getElementById('m');
   b.onclick = async () => {
     if (ok) {
-      if (!ok.checked) { m.textContent = 'Para comenzar, marque la autorización.'; m.hidden = false; return ok.focus(); }
+      if (!ok.checked) { m.textContent = 'Para comenzar, marca la autorización.'; m.hidden = false; return ok.focus(); }
       b.disabled = true; b.textContent = 'Un momento…';
       try { const r = await insistir({ a: 'consentir' }); if (r.error) return aviso(r.error); datos.consentido = true; }
       catch (e) { return aviso('red'); }
@@ -191,22 +191,22 @@ function enviar(x) {
 addEventListener('beforeunload', e => { if (pendientes) e.preventDefault(); });
 
 async function cierre() {
-  pinta('<div class="w fin"><h1 role="status">Guardando sus respuestas…</h1></div>');
+  pinta('<div class="w fin"><h1 role="status">Guardando tus respuestas…</h1></div>');
   await cola;
   const mal = datos.instrumentos.filter(x => x.falla);
   if (!mal.length) return gracias();
   if (mal.some(x => x.falla !== 'red')) return aviso(mal.find(x => x.falla !== 'red').falla);
-  pinta(`<div class="w fin"><h1>Sus respuestas aún no se guardan</h1><p>Se perdió la conexión. No cierre esta página: revise su internet y toque Reintentar.</p><div><button class="go" id="re">Reintentar</button></div></div>`);
+  pinta(`<div class="w fin"><h1>Tus respuestas aún no se guardan</h1><p>Se perdió la conexión. No cierres esta página: revisa tu internet y toca Reintentar.</p><div><button class="go" id="re">Reintentar</button></div></div>`);
   document.getElementById('re').onclick = () => { mal.forEach(enviar); cierre(); };
 }
 
 function gracias(ya) {
   pinta(`<div class="w fin"><h1 id="g" tabindex="-1">${ya ? 'Esta evaluación ya está completa' : 'Listo, muchas gracias'}</h1>
-<p>${ya ? 'Sus respuestas quedaron guardadas. No necesita hacer nada más.' : 'Sus respuestas quedaron guardadas. Las conversaremos en nuestra próxima sesión. Ya puede cerrar esta página.'}</p>
-${apoyo ? `<section class="apoyo"><h2>Algunas de sus respuestas indican que puede estar pasando por un momento muy difícil.</h2>
-<p>Si tiene pensamientos de hacerse daño o de hacer daño a alguien, no espere hasta la próxima sesión, pida ayuda ahora:</p>
+<p>${ya ? 'Tus respuestas quedaron guardadas. No necesitas hacer nada más.' : 'Tus respuestas quedaron guardadas. Las conversaremos en nuestra próxima sesión. Ya puedes cerrar esta página.'}</p>
+${apoyo ? `<section class="apoyo"><h2>Algunas de tus respuestas indican que puedes estar pasando por un momento muy difícil.</h2>
+<p>Si tienes pensamientos de hacerte daño o de hacer daño a alguien, no esperes hasta la próxima sesión, pide ayuda ahora:</p>
 <ul><li><a href="tel:*4141">*4141</a>, prevención del suicidio. Gratis desde celulares, 24 horas.</li><li><a href="tel:131">131</a>, SAMU, si hay peligro inmediato, o la urgencia más cercana.</li><li><a href="tel:6003607777">600 360 7777</a>, Salud Responde.</li></ul>
-<p>Si puede, avise también a alguien de confianza y quédese acompañado/a.</p></section>` : ''}</div>`);
+<p>Si puedes, avisa también a alguien de confianza y quédate acompañado/a.</p></section>` : ''}</div>`);
   document.getElementById('g').focus({ preventScroll: true });
 }
 inicio();
